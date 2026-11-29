@@ -14,3 +14,23 @@ class User(AbstractUser):
     )
 
     USERNAME_FIELD = "username"
+
+    @property
+    def is_gerente(self):
+        return self.role == FuncoesChoice.GERENTE
+
+    @property
+    def is_atendente(self):
+        return self.role == FuncoesChoice.ATENDENTE
+
+    @property
+    def is_cozinha(self):
+        return self.role == FuncoesChoice.COZINHA
+
+    @property
+    def is_equipe(self):
+        return self.role in (FuncoesChoice.GERENTE, FuncoesChoice.ATENDENTE, FuncoesChoice.COZINHA)
+
+    @property
+    def is_cliente(self):
+        return self.role == FuncoesChoice.CLIENTE
