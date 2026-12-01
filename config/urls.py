@@ -16,6 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from rest_framework_simplejwt.views import (TokenObtainPairView, TokenRefreshView, 
                                             TokenVerifyView, TokenBlacklistView)
 
@@ -25,5 +26,7 @@ urlpatterns = [
     path('api/token/refresh/', TokenRefreshView.as_view(), name='api_token_refresh'),
     path('api/token/verify/', TokenVerifyView.as_view(), name='api_token_verify'),
     path('api/token/logout/', TokenBlacklistView.as_view(), name='api_token_blacklist'),
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger'),
     path('admin/', admin.site.urls),
 ]
